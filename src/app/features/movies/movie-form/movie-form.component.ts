@@ -85,8 +85,8 @@ export class MovieForm implements OnInit {
   addCast(value?: { name?: string; role?: string }): void {
     this.cast.push(
       this.fb.group({
-        name: [value?.name ?? '', Validators.required],
-        role: [value?.role ?? '', Validators.required]
+        name: [value?.name ?? ''],
+        role: [value?.role ?? '']
       })
     );
   }
@@ -94,8 +94,8 @@ export class MovieForm implements OnInit {
   addCrew(value?: { name?: string; role?: string }): void {
     this.crew.push(
       this.fb.group({
-        name: [value?.name ?? '', Validators.required],
-        role: [value?.role ?? '', Validators.required]
+        name: [value?.name ?? ''],
+        role: [value?.role ?? '']
       })
     );
   }
@@ -147,7 +147,6 @@ export class MovieForm implements OnInit {
       this.router.navigate(['/movies']);
       return;
     }
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -170,11 +169,7 @@ export class MovieForm implements OnInit {
     const request$ = this.isEditMode
       ? this.movieService.updateMovie(this.movieId, formData)
       : this.movieService.createMovie(formData);
-
     request$
-      .pipe(
-        finalize(() => (this.isLoading = false))
-      )
       .subscribe({
         next: () => {
           this.router.navigate(['/movies']);
