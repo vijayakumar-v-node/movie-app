@@ -1,0 +1,13 @@
+<div class="movie-card" *ngIf="movie">
+  <ng-container *ngIf="movie.thumbnailUrl || movie.thumbnail; else emptyThumbTpl">
+    <img [src]="movie.thumbnailUrl || movie.thumbnail" [alt]="movie.title" class="thumb-img" />
+  </ng-container>
+  <ng-template #emptyThumbTpl>
+    <div class="thumb-empty" aria-hidden="true"></div>
+  </ng-template>
+  <div class="content">
+    <h3>{{ movie.title }}</h3>
+    <p class="meta">{{ movie.genre }} | Rating: {{ movie.rating }}/10</p>
+    <p class="muted desc">{{ movie.description || 'No description available.' }}</p>
+  </div>
+</div>

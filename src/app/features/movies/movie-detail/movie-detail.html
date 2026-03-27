@@ -1,0 +1,33 @@
+<section class="container">
+  <div class="card" *ngIf="!loading && movie; else loadingTpl">
+    <div class="detail-grid">
+      <div class="preview-stack">
+        <img
+          [src]="movie.thumbnailUrl || movie.thumbnail || 'https://via.placeholder.com/320x180?text=No+Image'"
+          [alt]="movie.title"
+          class="hero"
+        />
+
+        <video *ngIf="movie.videoUrl" class="video-preview" controls preload="metadata" [src]="movie.videoUrl">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div>
+        <h2>{{ movie.title }}</h2>
+        <p><strong>Genre:</strong> {{ movie.genre || 'N/A' }}</p>
+        <p><strong>Rating:</strong> {{ movie.rating || 'N/A' }}/10</p>
+        <p><strong>Release Date:</strong> {{ movie.releaseDate ? (movie.releaseDate | date) : 'N/A' }}</p>
+        <p><strong>Description:</strong> {{ movie.description || 'No description available.' }}</p>
+        <button class="btn" (click)="goBack()">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loadingTpl>
+    <div class="card">
+      <app-loader *ngIf="loading" label="Loading movie details..."></app-loader>
+      <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <div class="empty-state" *ngIf="!loading && !errorMessage">No movie data available.</div>
+    </div>
+  </ng-template>
+</section>

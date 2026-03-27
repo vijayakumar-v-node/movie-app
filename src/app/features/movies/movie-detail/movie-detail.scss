@@ -1,0 +1,30 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.preview-stack {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.hero {
+  width: 100%;
+  border-radius: 0.75rem;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.video-preview {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: #000;
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}

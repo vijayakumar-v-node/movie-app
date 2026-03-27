@@ -1,0 +1,50 @@
+.movie-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.thumb-img,
+.thumb-empty {
+  width: 240px;
+  height: 140px;
+  border-radius: 0.65rem;
+}
+
+.thumb-img {
+  object-fit: cover;
+}
+
+.thumb-empty {
+  background: #f2f4f7;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+}
+
+.meta {
+  margin: 0;
+  color: #475467;
+}
+
+.desc {
+  margin-top: 0.45rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .movie-card {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb-img,
+  .thumb-empty {
+    width: 100%;
+    height: 180px;
+  }
+}

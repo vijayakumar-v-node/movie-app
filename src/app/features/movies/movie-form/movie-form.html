@@ -1,0 +1,122 @@
+<section class="container">
+  <div class="card">
+    <div class="form-header">
+      <h2>
+        {{ mode === 'create' ? 'Add Movie' : mode === 'edit' ? 'Edit Movie' : 'View Movie' }}
+      </h2>
+      <button class="btn" type="button" (click)="closeForm()">
+        <span class="material-icons">close</span>
+        Close
+      </button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="movie-form">
+      <p *ngIf="mode !== 'view'" class="muted">Fill all required fields.</p>
+      <label>Title</label>
+      <input formControlName="title" placeholder="Movie title" />
+      <small class="error-text" *ngIf="(f['title'].touched || isSubmitted) && f['title'].invalid">
+        Title is required.
+      </small>
+
+      <label>Description</label>
+      <textarea formControlName="description" rows="4"></textarea>
+      <small class="error-text" *ngIf="(f['description'].touched || isSubmitted) && f['description'].invalid">
+        Description is required.
+      </small>
+
+      <label>Genre</label>
+      <input formControlName="genre" placeholder="Action, Drama..." />
+      <!-- <small class="error-text" *ngIf="(f['genre'].touched || isSubmitted) && f['genre'].invalid">
+        Genre is required.
+      </small> -->
+
+      <div class="grid-2">
+        <div>
+          <label>Release Date</label>
+          <input type="date" formControlName="releaseDate" />
+          <small class="error-text" *ngIf="(f['releaseDate'].touched || isSubmitted) && f['releaseDate'].invalid">
+            Release date is required.
+          </small>
+        </div>
+        <div>
+          <label>Rating (0-10)</label>
+          <input type="number" formControlName="rating" min="0" max="10" step="0.1" placeholder="Enter rating" />
+          <!-- <small class="error-text" *ngIf="(f['rating'].touched || isSubmitted) && f['rating'].invalid">
+            Rating must be between 0 and 10.
+          </small> -->
+        </div>
+      </div>
+
+      <div>
+        <label>Cast</label>
+        <div class="dynamic-row" formArrayName="cast">
+          <div *ngFor="let castCtrl of cast.controls; let i = index" class="entry-row">
+            <div [formGroupName]="i" class="entry-grid">
+              <input formControlName="name" placeholder="Cast name" />
+              <input formControlName="role" placeholder="Role" />
+            </div>
+            <button class="btn" type="button" (click)="removeCast(i)" [disabled]="isViewMode">Remove</button>
+          </div>
+          <button class="btn" type="button" (click)="addCast()" [disabled]="isViewMode">+ Add Cast</button>
+        </div>
+
+        <label>Crew</label>
+        <div class="dynamic-row" formArrayName="crew">
+          <div *ngFor="let crewCtrl of crew.controls; let i = index" class="entry-row">
+            <div [formGroupName]="i" class="entry-grid">
+              <input formControlName="name" placeholder="Crew name" />
+              <input formControlName="role" placeholder="Role" />
+            </div>
+            <button class="btn" type="button" (click)="removeCrew(i)" [disabled]="isViewMode">Remove</button>
+          </div>
+          <button class="btn" type="button" (click)="addCrew()" [disabled]="isViewMode">+ Add Crew</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Thumbnail (image)</label>
+          <input type="file" accept="image/*" (change)="onFileChange($event, 'thumbnail')" [disabled]="isViewMode" />
+          <small class="muted" *ngIf="selectedThumbnailName">{{ selectedThumbnailName }}</small>
+          <img
+            *ngIf="thumbnailPreviewUrl"
+            class="media-preview thumb-preview"
+            [src]="thumbnailPreviewUrl"
+            alt="Movie thumbnail preview"
+          />
+          <!-- <small class="error-text" *ngIf="mode === 'create' && isSubmitted && !form.value.thumbnail">
+            Thumbnail image is required.
+          </small> -->
+        </div>
+        <div>
+          <label>Video Upload (MP4 only)</label>
+          <input type="file" accept="video/mp4" (change)="onFileChange($event, 'video')" [disabled]="isViewMode" />
+          <small class="muted" *ngIf="selectedVideoName">{{ selectedVideoName }}</small>
+          <video *ngIf="videoPreviewUrl" class="media-preview video-preview" controls preload="metadata" [src]="videoPreviewUrl">
+            Your browser does not support the video tag.
+          </video>
+          <!-- <small class="error-text" *ngIf="mode === 'create' && isSubmitted && !form.value.video">
+            MP4 video is required.
+          </small> -->
+        </div>
+      </div>
+      <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="actions">
+        <button class="btn" type="button" (click)="closeForm()">Back</button>
+        <button class="btn btn-primary" type="submit" [disabled]="isLoading || isViewMode">
+          <span class="btn-spinner" *ngIf="isLoading"></span>
+          {{
+            isLoading
+              ? 'Saving...'
+              : mode === 'create'
+                ? 'Create Movie'
+                : mode === 'edit'
+                  ? 'Update Movie'
+                  : 'Close'
+          }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

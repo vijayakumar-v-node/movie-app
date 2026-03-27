@@ -1,0 +1,242 @@
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.date-filter-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.date-filter-field label {
+  font-size: 0.82rem;
+  color: #667085;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e4e7ec;
+  border-radius: 0.85rem;
+  background: #fff;
+  margin-bottom: 0.4rem;
+}
+
+.movie-table {
+  width: 100%;
+  min-width: 840px;
+  table-layout: fixed;
+}
+
+.movie-table th.mat-mdc-header-cell,
+.movie-table td.mat-mdc-cell {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.movie-table td.mat-mdc-cell {
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.movie-table .mat-column-title {
+  width: 200px;
+}
+
+.movie-table .mat-column-actions {
+  width: 140px;
+}
+
+.movie-table .mat-column-thumbnail {
+  width: 120px;
+}
+
+.movie-table .mat-column-releaseDate {
+  width: 160px;
+}
+
+.movie-table .mat-column-genre {
+  width: 140px;
+}
+
+.movie-table .mat-column-rating {
+  width: 90px;
+}
+
+.sortable {
+  cursor: pointer;
+}
+
+.sort-icon {
+  font-size: 17px;
+  vertical-align: middle;
+  margin-left: 0.15rem;
+}
+
+.thumb {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.action-cell {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.movie-table .action-cell button {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.title-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: #0f6fff;
+  cursor: pointer;
+  text-align: left;
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.title-link:hover {
+  text-decoration: underline;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #d0d5dd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #344054;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.icon-btn .material-icons {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.action-cell {
+  min-width: 110px;
+}
+
+.icon-btn--primary {
+  border-color: #c7d7fe;
+  color: #1d4ed8;
+}
+
+.icon-btn--danger {
+  border-color: #fecaca;
+  color: #b42318;
+}
+
+.list-footer {
+  margin-top: 0.9rem;
+  border-top: 1px solid #e4e7ec;
+  padding-top: 0.35rem;
+  position: relative;
+  z-index: 2;
+}
+
+.list-footer mat-paginator {
+  background: transparent;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator {
+  margin: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-form-field-flex {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-form-field-infix {
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-text-field-wrapper {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-text-field-wrapper,
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-form-field-flex {
+  border-radius: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mdc-notched-outline {
+  display: none !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-container {
+  padding: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size {
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  top: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-form-field-infix {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.list-footer ::ng-deep .mat-mdc-paginator-page-size .mat-mdc-text-field-wrapper {
+  min-height: unset !important;
+  height: auto !important;
+  position: static !important;
+}
+
+.no-data {
+  text-align: center;
+  margin: 1rem 0 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
