@@ -1,0 +1,20 @@
+.route-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 999;
+  background: linear-gradient(90deg, #1976d2 0%, #53b1fd 50%, #1976d2 100%);
+  background-size: 200% 100%;
+  animation: route-load 0.9s linear infinite;
+}
+
+@keyframes route-load {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

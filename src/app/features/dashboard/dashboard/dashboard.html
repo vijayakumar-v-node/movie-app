@@ -1,0 +1,48 @@
+<app-navbar (logoutClicked)="logout()"></app-navbar>
+
+<section class="container dashboard">
+  <div class="dashboard-header">
+    <h2>Movies Dashboard</h2>
+    <button class="btn btn-primary add-btn" routerLink="/movies/create">
+      <span class="material-icons">add</span>
+      Add Movie
+    </button>
+  </div>
+
+  <div class="card carousel-wrap" *ngIf="currentMovie; else carouselState">
+    <button class="carousel-nav" type="button" (click)="prevSlide()">&#8249;</button>
+    <div class="carousel-content">
+      <app-movie-card [movie]="currentMovie"></app-movie-card>
+      <div class="carousel-footer">
+        <button class="btn btn-primary" type="button" (click)="goToMovieDetails(currentMovie._id)">View Details</button>
+        <div class="dots">
+          <button
+            class="dot"
+            type="button"
+            *ngFor="let movie of movies; let i = index"
+            [class.active]="i === carouselIndex"
+            (click)="selectSlide(i)"
+            [attr.aria-label]="'Go to slide ' + (i + 1)"
+          ></button>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-nav" type="button" (click)="nextSlide()">&#8250;</button>
+  </div>
+
+  <ng-template #carouselState>
+    <div class="card" *ngIf="loading">
+      <app-loader label="Loading..."></app-loader>
+    </div>
+
+    <div class="card" *ngIf="!loading && errorMessage">
+      <p class="error-text">{{ errorMessage }}</p>
+    </div>
+
+    <div class="card empty-state" *ngIf="!loading && !errorMessage && movies.length === 0">
+      No featured movies available right now.
+    </div>
+  </ng-template>
+
+  <app-movie-list></app-movie-list>
+</section>

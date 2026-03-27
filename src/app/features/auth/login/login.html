@@ -1,0 +1,32 @@
+<section class="auth-page">
+  <div class="auth-card card">
+    <h2>Admin Login</h2>
+    <p class="muted">Sign in to manage movies</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <label class="field-label">Email</label>
+      <input formControlName="email" placeholder="admin@example.com" />
+      <small class="error-text" *ngIf="f['email'].touched && f['email'].invalid">
+        Enter a valid email address.
+      </small>
+
+      <label class="field-label">Password</label>
+      <input type="password" formControlName="password" placeholder="Enter password" />
+      <small class="error-text" *ngIf="f['password'].touched && f['password'].invalid">
+        Password must be at least 6 characters.
+      </small>
+
+      <button class="btn btn-primary" type="submit" [disabled]="isLoading">
+        <span class="btn-spinner" *ngIf="isLoading"></span>
+        {{ isLoading ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <p class="muted auth-link">
+      New user?
+      <a routerLink="/auth/register">Create user</a>
+    </p>
+  </div>
+</section>

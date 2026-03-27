@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <div class="auth-card card">
+    <h2>Create User</h2>
+    <p class="muted">Register a new admin user account.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <label class="field-label">Name</label>
+      <input formControlName="name" placeholder="Your name" />
+      <small class="error-text" *ngIf="f['name'].touched && f['name'].invalid">
+        Name is required.
+      </small>
+
+      <label class="field-label">Email</label>
+      <input formControlName="email" placeholder="user@example.com" />
+      <small class="error-text" *ngIf="f['email'].touched && f['email'].invalid">
+        Enter a valid email.
+      </small>
+
+      <label class="field-label">Password</label>
+      <input type="password" formControlName="password" placeholder="Minimum 6 chars" />
+      <small class="error-text" *ngIf="f['password'].touched && f['password'].invalid">
+        Password must be at least 6 characters.
+      </small>
+
+      <button class="btn btn-primary" type="submit" [disabled]="isLoading">
+        <span class="btn-spinner" *ngIf="isLoading"></span>
+        {{ isLoading ? 'Creating user...' : 'Create user' }}
+      </button>
+    </form>
+
+    <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <p class="muted auth-link">
+      Already have an account?
+      <a routerLink="/auth/login">Login</a>
+    </p>
+  </div>
+</section>
